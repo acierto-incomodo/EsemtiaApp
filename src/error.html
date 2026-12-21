@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Sin conexión - ALMI Desktop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #08090b; color: #f2f3f5;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    main { width: min(520px, calc(100% - 40px)); text-align: center; }
+    .icon {
+      width: 76px; height: 76px; margin: 0 auto 26px; display: grid;
+      place-items: center; border: 1px solid #30333b; border-radius: 24px;
+      color: #e9dc00; font-size: 34px; background: #14161b;
+    }
+    h1 { margin: 0 0 12px; font-size: 28px; }
+    p { color: #a4a8b2; line-height: 1.65; margin: 0 auto 26px; }
+    button {
+      border: 0; border-radius: 10px; padding: 12px 22px;
+      background: #e9dc00; color: #08090b; font-size: 15px;
+      font-weight: 700; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    small { display: block; color: #666b75; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon"><img src="../assets/logo.png" alt="Logo de ALMI"></div>
+    <h1>No hay conexión a Internet</h1>
+    <p>No se ha podido conectar con ALMI EsEmtia. Comprueba tu conexión Wi-Fi o Ethernet y vuelve a intentarlo.</p>
+    <button id="retry">Reintentar</button>
+    <small>ALMI Desktop · https://almi.esemtia.net/</small>
+  </main>
+  <script>
+    document.getElementById("retry").addEventListener("click", async () => {
+      const button = document.getElementById("retry");
+      button.disabled = true;
+      button.textContent = "Conectando…";
+      try { await window.almiDesktop.retry(); }
+      finally {
+        button.disabled = false;
+        button.textContent = "Reintentar";
+      }
+    });
+  </script>
+</body>
+</html>

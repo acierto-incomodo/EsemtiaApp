@@ -1,0 +1,105 @@
+{
+  "name": "esemtia-app",
+  "version": "1.0.0",
+  "description": "Aplicación de escritorio para ALMI Esemtia",
+  "main": "src/main.js",
+  "author": "StormGamesStudios",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "npm run icons && electron-builder --win nsis zip",
+    "dist:linux": "npm run icons && electron-builder --linux deb AppImage zip",
+    "dist": "electron-builder",
+    "icons": "node scripts/generate-icons.js"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2"
+  },
+  "build": {
+    "appId": "com.stormgamesstudios.almi.esemtia",
+    "productName": "Esemtia Desktop",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "acierto-incomodo",
+        "repo": "EsemtiaApp"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Esemtia-Desktop-${version}-${os}-${arch}.${ext}",
+      "icon": "assets/logo.ico"
+    },
+    "nsis": {
+  "oneClick": true,
+  "perMachine": false,
+  "allowToChangeInstallationDirectory": false,
+  "createDesktopShortcut": true,
+  "createStartMenuShortcut": true,
+  "include": "build/installer.nsh"
+},
+    "linux": {
+      "category": "Education",
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "maintainer": "StormGamesStudios",
+      "synopsis": "Acceso de escritorio a ALMI Esemtia",
+      "artifactName": "Esemtia-Desktop-${version}-${os}-${arch}.${ext}",
+      "icon": "assets/logo.png"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnss3",
+        "libasound2"
+      ]
+    },
+    "electronUpdaterCompatibility": ">= 2.16"
+  }
+}
