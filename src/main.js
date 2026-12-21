@@ -200,6 +200,7 @@ function createWindow() {
 
   // Mostrar ventana cuando esté preparada.
   mainWindow.once("ready-to-show", () => {
+    mainWindow.maximize();
     mainWindow.show();
   });
 

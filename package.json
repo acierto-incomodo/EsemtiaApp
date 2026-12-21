@@ -1,6 +1,6 @@
 {
   "name": "esemtia-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Aplicación de escritorio para ALMI Esemtia",
   "main": "src/main.js",
   "author": "StormGamesStudios",
@@ -23,7 +23,7 @@
   },
   "build": {
     "appId": "com.stormgamesstudios.almi.esemtia",
-    "productName": "Esemtia Desktop",
+    "productName": "Esemtia",
     "asar": true,
     "directories": {
       "output": "dist"
@@ -55,7 +55,7 @@
           ]
         }
       ],
-      "artifactName": "Esemtia-Desktop-${version}-${os}-${arch}.${ext}",
+      "artifactName": "Esemtia-${version}-${os}-${arch}.${ext}",
       "icon": "assets/logo.ico"
     },
     "nsis": {
@@ -90,7 +90,7 @@
       ],
       "maintainer": "StormGamesStudios",
       "synopsis": "Acceso de escritorio a ALMI Esemtia",
-      "artifactName": "Esemtia-Desktop-${version}-${os}-${arch}.${ext}",
+      "artifactName": "Esemtia-${version}-${os}-${arch}.${ext}",
       "icon": "assets/logo.png"
     },
     "deb": {
