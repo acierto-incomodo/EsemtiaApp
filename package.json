@@ -1,6 +1,6 @@
 {
   "name": "esemtia-app",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Aplicación de escritorio para ALMI Esemtia",
   "main": "src/main.js",
   "author": "StormGamesStudios",
@@ -23,7 +23,7 @@
   },
   "build": {
     "appId": "com.stormgamesstudios.almi.esemtia",
-    "productName": "Esemtia",
+    "productName": "Esemtia Desktop",
     "asar": true,
     "directories": {
       "output": "dist"
