@@ -1,4 +1,11 @@
-const { app, BrowserWindow, ipcMain, dialog, shell } = require("electron");
+const {
+  app,
+  BrowserWindow,
+  Notification,
+  ipcMain,
+  dialog,
+  shell
+} = require("electron");
 const path = require("node:path");
 const log = require("electron-log/main");
 const { autoUpdater } = require("electron-updater");
@@ -16,6 +23,8 @@ const ICON_PATH = path.join(
 let mainWindow = null;
 let isShowingOfflinePage = false;
 let updateInterval = null;
+let downloadProgress = null;
+let notifiedUpdateVersion = null;
 
 log.initialize();
 log.transports.file.level = "info";
@@ -55,6 +64,46 @@ function configureUpdater() {
   // Actualización disponible.
   autoUpdater.on("update-available", (info) => {
     log.info("Actualización disponible:", info.version);
+
+    if (notifiedUpdateVersion === info.version) {
+      return;
+    }
+
+    notifiedUpdateVersion = info.version;
+
+    if (!Notification.isSupported()) {
+      log.warn("Las notificaciones del sistema no están disponibles.");
+      return;
+    }
+
+    try {
+      const notification = new Notification({
+        title: "Nueva actualización disponible",
+        body: `Se está descargando la versión ${info.version} de ALMI Desktop.`,
+        icon: ICON_PATH
+      });
+
+      notification.on("click", () => {
+        if (!mainWindow || mainWindow.isDestroyed()) {
+          return;
+        }
+
+        if (mainWindow.isMinimized()) {
+          mainWindow.restore();
+        }
+
+        mainWindow.show();
+        mainWindow.focus();
+      });
+
+      notification.on("failed", (_event, error) => {
+        log.error("Falló la notificación de actualización:", error);
+      });
+
+      notification.show();
+    } catch (error) {
+      log.error("No se pudo mostrar la notificación de actualización:", error);
+    }
   });
 
   // No hay actualizaciones.
@@ -64,6 +113,14 @@ function configureUpdater() {
 
   // Progreso de descarga.
   autoUpdater.on("download-progress", (progress) => {
+    if (Number.isFinite(progress.percent)) {
+      downloadProgress = Math.max(0, Math.min(progress.percent / 100, 1));
+
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.setProgressBar(downloadProgress, { mode: "normal" });
+      }
+    }
+
     log.info(
       `Descargando actualización: ${Math.round(progress.percent)}%`
     );
@@ -71,6 +128,11 @@ function configureUpdater() {
 
   // Actualización descargada.
   autoUpdater.on("update-downloaded", async (info) => {
+    downloadProgress = null;
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.setProgressBar(-1);
+    }
+
     log.info("Actualización descargada:", info.version);
 
     if (!mainWindow || mainWindow.isDestroyed()) {
@@ -101,6 +163,11 @@ function configureUpdater() {
 
   // Errores del actualizador.
   autoUpdater.on("error", (error) => {
+    downloadProgress = null;
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.setProgressBar(-1);
+    }
+
     log.error("Error del actualizador:", error);
   });
 
@@ -197,6 +264,10 @@ function createWindow() {
       sandbox: true
     }
   });
+
+  if (downloadProgress !== null) {
+    mainWindow.setProgressBar(downloadProgress, { mode: "normal" });
+  }
 
   // Mostrar ventana cuando esté preparada.
   mainWindow.once("ready-to-show", () => {

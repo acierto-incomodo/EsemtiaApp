@@ -77,6 +77,9 @@ GH_TOKEN="TU_TOKEN" npm run dist:linux -- --publish always
 
 ## Cómo funcionan las actualizaciones
 
+- Cuando hay una versión nueva, la aplicación muestra una notificación del
+  sistema y el icono de la ventana en la barra de tareas indica el progreso de
+  la descarga. Al terminar, ofrece reiniciar para instalarla.
 - **Windows:** `electron-updater` instala las actualizaciones mediante el instalador
   NSIS `.exe`. El `.zip` es una distribución manual/portable y no es el canal de
   autoactualización de Windows.
