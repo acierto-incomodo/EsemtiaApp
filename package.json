@@ -59,13 +59,13 @@
       "icon": "assets/logo.ico"
     },
     "nsis": {
-  "oneClick": true,
-  "perMachine": false,
-  "allowToChangeInstallationDirectory": false,
-  "createDesktopShortcut": true,
-  "createStartMenuShortcut": true,
-  "include": "build/installer.nsh"
-},
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "include": "build/installer.nsh"
+    },
     "linux": {
       "category": "Education",
       "target": [
