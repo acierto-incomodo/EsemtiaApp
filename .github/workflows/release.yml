@@ -35,9 +35,6 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate icons
-        run: npm run icons
-
       - name: Build Windows
         run: npm run dist:win
         env:
